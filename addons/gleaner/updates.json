@@ -11,6 +11,11 @@
           "version": "1.1.0",
           "update_link": "https://wavky.com/addons/gleaner/gleaner-1.1.0.xpi",
           "update_hash": "sha256:4839e447b338c300d5a232cf4bd34231ac0ee157aaf862aa0b7b965aac9b41b0"
+        },
+        {
+          "version": "1.1.1",
+          "update_link": "https://wavky.com/addons/gleaner/gleaner-1.1.1.xpi",
+          "update_hash": "sha256:1a8529b3b8e2818a8e2c01f89fec50d3e806e963059b9df621a4380a40770b37"
         }
       ]
     }
