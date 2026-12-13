@@ -140,7 +140,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://wavky.com/img/profile.png">
 <meta property="article:published_time" content="2026-12-13T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T08:34:14.600Z">
+<meta property="article:modified_time" content="2026-12-13T09:48:29.422Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="网络">
 <meta property="article:tag" content="版权">
@@ -468,7 +468,7 @@
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">12</div>
         <div class="label text-third-text-color text-sm">Tags</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
@@ -476,7 +476,7 @@
         <div class="label text-third-text-color text-sm">Categories</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">16</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">17</div>
         <div class="label text-third-text-color text-sm">Posts</div>
     </a>
 </div>
@@ -531,8 +531,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-13 17:34:14</span>
-            <span class="mobile">2026-12-13 17:34:14</span>
+            <span class="desktop">2026-12-13 18:48:29</span>
+            <span class="mobile">2026-12-13 18:48:29</span>
             <span class="hover-info">Updated</span>
         </span>
     
@@ -578,12 +578,12 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6.3k Words</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6.7k Words</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>21 Mins</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>23 Mins</span>
         </span>
     
     
@@ -614,7 +614,7 @@
 <hr>
 <h2 id="先讲一个故事：youtube-dl-事件"><a href="#先讲一个故事：youtube-dl-事件" class="headerlink" title="先讲一个故事：youtube-dl 事件"></a>先讲一个故事：youtube-dl 事件</h2><p>2020 年 10 月 23 日，美国唱片业协会（RIAA）向 GitHub 发出 DMCA 通知，要求下架 <strong>youtube-dl</strong>。这是一个命令行视频下载工具，开源十多年，被无数项目当作依赖，连不少新闻机构都在用它存档视频。</p>
 <p>RIAA 的理由很特别：它没说 youtube-dl 包含盗版内容，而是说它<strong>规避了 YouTube 的技术保护措施</strong>，并且测试用例里引用了几首有版权的流行歌曲 MV。GitHub 当天就下架了仓库，连同十几个 fork。</p>
-<p>结果引发了典型的 <strong>Streisand 效应</strong>（越想压下去的东西越火）：有人把源码塞进推文图片里，有人把它塞进了 GitHub 自己用来公示 DMCA 通知的仓库里，各种镜像更是遍地开花。电子前哨基金会（EFF）代表开发者给 GitHub 写了一封法律意见书，指出 youtube-dl 并没有破解任何加密，只是读取 YouTube 公开下发的数据。</p>
+<p>结果引发了典型的 <strong>Streisand 效应</strong>（越想压下去的东西越火）：有人把源码塞进推文图片里，有人把它塞进了 GitHub 自己用来公示 DMCA 通知的仓库里，各种镜像更是遍地开花。电子前哨基金会（EFF）代表开发者给 GitHub 写了一封法律意见书，指出 youtube-dl 并没有破解任何加密：它确实要模拟浏览器，解开 YouTube 播放器里的一层签名混淆，但这段算法每个浏览器都会拿到、都会执行，谈不上“规避”。这层混淆算不算受法律保护的技术措施，正是双方的分歧所在。</p>
 <p>11 月 16 日，GitHub 恢复了仓库，并宣布了几项改变：</p>
 <ul>
 <li>涉及“反规避”条款的 DMCA 通知，交由技术和法律专家人工审核，不再直接照单执行；</li>
@@ -622,6 +622,12 @@
 <li>拿出 100 万美元设立开发者法律援助基金。</li>
 </ul>
 <p>这个故事几乎包含了 DMCA 的所有要素：一封邮件就能下架、平台怕担责先删再说、“反规避”条款的威力、以及社区的反弹。下面一个个拆开讲。</p>
+<h3 id="后续：在美国赢了，在德国输了"><a href="#后续：在美国赢了，在德国输了" class="headerlink" title="后续：在美国赢了，在德国输了"></a>后续：在美国赢了，在德国输了</h3><p>故事并没有到此结束。三大唱片公司转而在德国起诉为 youtube-dl 官网提供托管的德国服务商 Uberspace。2023 年，汉堡地方法院认定 youtube-dl 规避了 YouTube 的技术保护措施，判令下线官网；2024 年，汉堡高等法院驳回上诉，还认定托管商要承担赔偿责任。</p>
+<p>这一次被追责的不是开发者，而是<strong>托管商</strong>。Uberspace 的老板担心，往后托管商一收到投诉，就会不等判决直接把客户赶走。同一个项目，在美国靠反通知和法律援助赢了回来，换到版权执法更严的德国却输了：版权之争从来不只是 DMCA 一部法律的事。</p>
+<p>如今 youtube-dl 本体已经多年没有正式发布新版本，接力的是它的分支 <strong>yt-dlp</strong>，依然活跃在 GitHub 上。</p>
+<blockquote>
+<p>这个故事还引出了不少值得聊的问题：自用下载工具算不算合法？为什么那么多工具处在灰色地带？AI 代理替人操作网站又会怎样？延伸讨论见<a href="/youtube-dl-and-ai-agents/">《从 youtube-dl 聊到 AI 私人秘书》</a>。</p>
+</blockquote>
 <hr>
 <h2 id="DMCA-是什么"><a href="#DMCA-是什么" class="headerlink" title="DMCA 是什么"></a>DMCA 是什么</h2><p><strong>DMCA</strong>，全称 <em>Digital Millennium Copyright Act</em>，《数字千年版权法》，1998 年 10 月由克林顿签署生效。它是美国为落实 1996 年世界知识产权组织（WIPO）《版权条约》而制定的，核心有两块，方向正好相反：</p>
 <table>
@@ -802,7 +808,7 @@
 </tr>
 </tbody></table>
 <blockquote>
-<p>youtube-dl 的后继者 yt-dlp 如今仍在 GitHub 上活跃；而部分模拟器项目则选择了自建托管。可见最常见、也最有效的第一步，往往不是“躲”，而是<strong>先用反通知和法律援助争取</strong>。</p>
+<p>像 youtube-dl 那样，最常见、也最有效的第一步，往往不是“躲”，而是<strong>先用反通知和法律援助争取</strong>；部分模拟器项目则选择了自建托管。</p>
 </blockquote>
 <h3 id="部署链路的每一层"><a href="#部署链路的每一层" class="headerlink" title="部署链路的每一层"></a>部署链路的每一层</h3><p>把一个网站或代码仓库拆开看，从版权方的角度，每一层都是一个潜在的“下手点”。所谓“抗 DMCA 部署”，就是逐层检查这些点落在谁的管辖下：</p>
 <table>
@@ -951,7 +957,7 @@
         
             <li>
                 <strong>Updated at
-                    :</strong> 2026-12-13 17:34:14
+                    :</strong> 2026-12-13 18:48:29
             </li>
         
         <li>
@@ -996,6 +1002,18 @@
 		
 		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
 			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/youtube-dl-and-ai-agents/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">从 youtube-dl 聊到 AI 私人秘书</span>
+						<span class="post-nav-item">Prev posts</span>
+					</span>
+				</a>
+			</div>
+			
 			
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/yuyi/">
@@ -1022,7 +1040,7 @@
 	<div class="post-toc">
 		<div class="toc-title">On this page</div>
 		<div class="page-title">DMCA 科普：一封邮件如何让 GitHub 项目一夜消失</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E8%AE%B2%E4%B8%80%E4%B8%AA%E6%95%85%E4%BA%8B%EF%BC%9Ayoutube-dl-%E4%BA%8B%E4%BB%B6"><span class="nav-text">先讲一个故事：youtube-dl 事件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DMCA-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-text">DMCA 是什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%BF%E9%A3%8E%E6%B8%AF%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B9%B3%E5%8F%B0%E2%80%9C%E5%85%88%E5%88%A0%E5%86%8D%E8%AF%B4%E2%80%9D"><span class="nav-text">避风港：为什么平台“先删再说”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%8D%E8%A7%84%E9%81%BF%EF%BC%9A%E8%BF%9E%E2%80%9C%E5%BC%80%E9%94%81%E5%B7%A5%E5%85%B7%E2%80%9D%E9%83%BD%E4%B8%8D%E8%A1%8C"><span class="nav-text">反规避：连“开锁工具”都不行</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E4%BA%9B%E5%B9%B4%E7%9A%84%E8%91%97%E5%90%8D%E4%BA%8B%E4%BB%B6"><span class="nav-text">那些年的著名事件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#DeCSS-%E4%B8%8E%E2%80%9C%E9%9D%9E%E6%B3%95%E8%B4%A8%E6%95%B0%E2%80%9D%EF%BC%881999%EF%BC%89"><span class="nav-text">DeCSS 与“非法质数”（1999）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Adobe-%E4%B8%8E-Sklyarov-%E8%A2%AB%E6%8D%95%EF%BC%882001%EF%BC%89"><span class="nav-text">Adobe 与 Sklyarov 被捕（2001）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%B2%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E6%95%B0%E5%BC%95%E5%8F%91%E7%9A%84%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%A8%EF%BC%882007%EF%BC%89"><span class="nav-text">一串十六进制数引发的网络暴动（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%B3%E8%88%9E%E7%9A%84%E5%A9%B4%E5%84%BF%EF%BC%882007%EF%BC%89"><span class="nav-text">跳舞的婴儿（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Yuzu-%E4%B8%8E%E5%85%AB%E5%8D%83%E5%A4%9A%E4%B8%AA-fork%EF%BC%882024%EF%BC%89"><span class="nav-text">Yuzu 与八千多个 fork（2024）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Z-Library%EF%BC%9A%E7%A6%BB%E5%B2%B8%E4%B9%9F%E6%9C%89%E8%BE%B9%E7%95%8C%EF%BC%882022%EF%BC%89"><span class="nav-text">Z-Library：离岸也有边界（2022）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-DMCA-%E5%8F%AA%E5%AF%B9%E2%80%9C%E7%BE%8E%E5%9B%BD%E7%9A%84%E4%B8%9C%E8%A5%BF%E2%80%9D%E6%9C%89%E6%95%88"><span class="nav-text">为什么 DMCA 只对“美国的东西”有效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E5%9B%BD%E7%9A%84%E6%80%81%E5%BA%A6%E5%92%8C%E6%9C%BA%E5%88%B6"><span class="nav-text">中国的态度和机制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E9%80%9A%E7%9F%A5%E2%80%94%E5%88%A0%E9%99%A4%E2%80%9D"><span class="nav-text">同样有“通知—删除”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E5%8F%8D%E8%A7%84%E9%81%BF%E2%80%9D%EF%BC%8C%E8%80%8C%E4%B8%94%E5%8F%AF%E4%BB%A5%E5%85%A5%E5%88%91"><span class="nav-text">同样有“反规避”，而且可以入刑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E5%87%BA%E6%9D%A5%E7%9A%84%E5%87%A0%E5%B1%82%EF%BC%9A%E8%A1%8C%E6%94%BF%E6%89%A7%E6%B3%95%E3%80%81%E5%AE%9E%E5%90%8D%E5%88%B6%E5%92%8C%E5%B1%9E%E4%BA%BA%E7%AE%A1%E8%BE%96"><span class="nav-text">多出来的几层：行政执法、实名制和属人管辖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%92%E8%81%94%E7%BD%91%E6%B3%95%E9%99%A2%E5%92%8C%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AD%98%E8%AF%81"><span class="nav-text">互联网法院和区块链存证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93%EF%BC%9A%E4%B8%AD%E7%BE%8E%E5%AF%B9%E6%AF%94"><span class="nav-text">小结：中美对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A2%AB%E4%B8%8B%E6%9E%B6%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%A1%B9%E7%9B%AE%E9%83%BD%E5%8E%BB%E4%BA%86%E5%93%AA%E9%87%8C"><span class="nav-text">被下架之后，项目都去了哪里</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E9%93%BE%E8%B7%AF%E7%9A%84%E6%AF%8F%E4%B8%80%E5%B1%82"><span class="nav-text">部署链路的每一层</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E5%9C%A8%E8%BF%99%E9%87%8C%E6%89%AE%E6%BC%94%E4%BB%80%E4%B9%88%E8%A7%92%E8%89%B2"><span class="nav-text">加密货币在这里扮演什么角色</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-text">结语</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E8%AE%B2%E4%B8%80%E4%B8%AA%E6%95%85%E4%BA%8B%EF%BC%9Ayoutube-dl-%E4%BA%8B%E4%BB%B6"><span class="nav-text">先讲一个故事：youtube-dl 事件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%EF%BC%9A%E5%9C%A8%E7%BE%8E%E5%9B%BD%E8%B5%A2%E4%BA%86%EF%BC%8C%E5%9C%A8%E5%BE%B7%E5%9B%BD%E8%BE%93%E4%BA%86"><span class="nav-text">后续：在美国赢了，在德国输了</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DMCA-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-text">DMCA 是什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%BF%E9%A3%8E%E6%B8%AF%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B9%B3%E5%8F%B0%E2%80%9C%E5%85%88%E5%88%A0%E5%86%8D%E8%AF%B4%E2%80%9D"><span class="nav-text">避风港：为什么平台“先删再说”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%8D%E8%A7%84%E9%81%BF%EF%BC%9A%E8%BF%9E%E2%80%9C%E5%BC%80%E9%94%81%E5%B7%A5%E5%85%B7%E2%80%9D%E9%83%BD%E4%B8%8D%E8%A1%8C"><span class="nav-text">反规避：连“开锁工具”都不行</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E4%BA%9B%E5%B9%B4%E7%9A%84%E8%91%97%E5%90%8D%E4%BA%8B%E4%BB%B6"><span class="nav-text">那些年的著名事件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#DeCSS-%E4%B8%8E%E2%80%9C%E9%9D%9E%E6%B3%95%E8%B4%A8%E6%95%B0%E2%80%9D%EF%BC%881999%EF%BC%89"><span class="nav-text">DeCSS 与“非法质数”（1999）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Adobe-%E4%B8%8E-Sklyarov-%E8%A2%AB%E6%8D%95%EF%BC%882001%EF%BC%89"><span class="nav-text">Adobe 与 Sklyarov 被捕（2001）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%B2%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E6%95%B0%E5%BC%95%E5%8F%91%E7%9A%84%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%A8%EF%BC%882007%EF%BC%89"><span class="nav-text">一串十六进制数引发的网络暴动（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%B3%E8%88%9E%E7%9A%84%E5%A9%B4%E5%84%BF%EF%BC%882007%EF%BC%89"><span class="nav-text">跳舞的婴儿（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Yuzu-%E4%B8%8E%E5%85%AB%E5%8D%83%E5%A4%9A%E4%B8%AA-fork%EF%BC%882024%EF%BC%89"><span class="nav-text">Yuzu 与八千多个 fork（2024）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Z-Library%EF%BC%9A%E7%A6%BB%E5%B2%B8%E4%B9%9F%E6%9C%89%E8%BE%B9%E7%95%8C%EF%BC%882022%EF%BC%89"><span class="nav-text">Z-Library：离岸也有边界（2022）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-DMCA-%E5%8F%AA%E5%AF%B9%E2%80%9C%E7%BE%8E%E5%9B%BD%E7%9A%84%E4%B8%9C%E8%A5%BF%E2%80%9D%E6%9C%89%E6%95%88"><span class="nav-text">为什么 DMCA 只对“美国的东西”有效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E5%9B%BD%E7%9A%84%E6%80%81%E5%BA%A6%E5%92%8C%E6%9C%BA%E5%88%B6"><span class="nav-text">中国的态度和机制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E9%80%9A%E7%9F%A5%E2%80%94%E5%88%A0%E9%99%A4%E2%80%9D"><span class="nav-text">同样有“通知—删除”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E5%8F%8D%E8%A7%84%E9%81%BF%E2%80%9D%EF%BC%8C%E8%80%8C%E4%B8%94%E5%8F%AF%E4%BB%A5%E5%85%A5%E5%88%91"><span class="nav-text">同样有“反规避”，而且可以入刑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E5%87%BA%E6%9D%A5%E7%9A%84%E5%87%A0%E5%B1%82%EF%BC%9A%E8%A1%8C%E6%94%BF%E6%89%A7%E6%B3%95%E3%80%81%E5%AE%9E%E5%90%8D%E5%88%B6%E5%92%8C%E5%B1%9E%E4%BA%BA%E7%AE%A1%E8%BE%96"><span class="nav-text">多出来的几层：行政执法、实名制和属人管辖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%92%E8%81%94%E7%BD%91%E6%B3%95%E9%99%A2%E5%92%8C%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AD%98%E8%AF%81"><span class="nav-text">互联网法院和区块链存证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93%EF%BC%9A%E4%B8%AD%E7%BE%8E%E5%AF%B9%E6%AF%94"><span class="nav-text">小结：中美对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A2%AB%E4%B8%8B%E6%9E%B6%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%A1%B9%E7%9B%AE%E9%83%BD%E5%8E%BB%E4%BA%86%E5%93%AA%E9%87%8C"><span class="nav-text">被下架之后，项目都去了哪里</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E9%93%BE%E8%B7%AF%E7%9A%84%E6%AF%8F%E4%B8%80%E5%B1%82"><span class="nav-text">部署链路的每一层</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E5%9C%A8%E8%BF%99%E9%87%8C%E6%89%AE%E6%BC%94%E4%BB%80%E4%B9%88%E8%A7%92%E8%89%B2"><span class="nav-text">加密货币在这里扮演什么角色</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-text">结语</span></a></li></ol>
 
 	</div>
 </div>
@@ -1049,11 +1067,11 @@
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        16 posts in total
+                        17 posts in total
                     </span>
                     
                         <span>
-                            35.8k words in total
+                            39.8k words in total
                         </span>
                     
                 </p>
