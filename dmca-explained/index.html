@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    <meta name="author" content="Wavky">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://wavky.com/dmca-explained/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="勤劳的 Android 打工人">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DMCA 科普：一封邮件如何让 GitHub 项目一夜消失">
+<meta property="og:url" content="https://wavky.com/dmca-explained/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="勤劳的 Android 打工人">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://wavky.com/img/profile.png">
+<meta property="article:published_time" content="2026-12-13T03:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T08:34:14.600Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="网络">
+<meta property="article:tag" content="版权">
+<meta property="article:tag" content="开源">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://wavky.com/img/profile.png">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/img/favicon/favicon.ico" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#D1D2B6">
+    <link rel="shortcut icon" href="/img/favicon/favicon.ico">
+    <!--- Page Info-->
+    
+    <title>
+        
+            DMCA 科普：一封邮件如何让 GitHub 项目一夜消失 | Wavky
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"wavky.com","root":"/","language":"en"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["距离退休还剩: 29年"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":4,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"all_rights_reserved"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#D1D2B6","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":true},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/img/profile.png","description":"勤劳的 Android 打工人"},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/wallhaven-wqery6-light.webp","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"Wavky","subtitle":{"text":["Android 核动力驴"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":30,"backing_speed":15,"starting_delay":500,"backing_delay":3000,"loop":false,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/wavky","instagram":null,"zhihu":null,"twitter":null,"email":"contact@wavky.com"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1"}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Tutorial":{"path":"/tutorial","icon":"fa-solid fa-book-open"},"Gallery":{"path":"/gallery/","icon":"fa-brands fa-sketch"},"Contact Me":{"icon":"fa-regular fa-id-badge","submenus":{"LinkedIn":"https://www.linkedin.com/in/huang-wj/","GitHub":"https://github.com/wavky","Email":"mailto:contact@wavky.com"}}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"cloud"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2025/2/9 12:00:00"};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Wavky
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    HOME
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/tutorial"
+                                        >
+                                    <i class="fa-solid fa-book-open fa-fw"></i>
+                                    TUTORIAL
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/gallery/"
+                                        >
+                                    <i class="fa-brands fa-sketch fa-fw"></i>
+                                    GALLERY
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-id-badge fa-fw"></i>
+                                    CONTACT ME
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/huang-wj/">
+                                                    LINKEDIN
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a target="_blank" rel="noopener" href="https://github.com/wavky">
+                                                    GITHUB
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a href="mailto:contact@wavky.com">
+                                                    EMAIL
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                HOME
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/tutorial"
+                        >
+                            <span>
+                                TUTORIAL
+                            </span>
+                            
+                                <i class="fa-solid fa-book-open fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/gallery/"
+                        >
+                            <span>
+                                GALLERY
+                            </span>
+                            
+                                <i class="fa-brands fa-sketch fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-Contact Me"
+                        >
+                            <span>
+                                CONTACT ME
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-Contact Me">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://www.linkedin.com/in/huang-wj/">LINKEDIN</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           target="_blank" rel="noopener" href="https://github.com/wavky">GITHUB</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="mailto:contact@wavky.com">EMAIL</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+
+            
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">11</div>
+        <div class="label text-third-text-color text-sm">Tags</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
+        <div class="label text-third-text-color text-sm">Categories</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">16</div>
+        <div class="label text-third-text-color text-sm">Posts</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			
+			
+			<img src="/dmca-explained/cover.png" alt="DMCA 科普：一封邮件如何让 GitHub 项目一夜消失" class="w-full h-60 sm:h-72 md:h-80 object-cover sm:rounded-t-large dark:brightness-75" />
+			
+			<div class="w-full flex items-center absolute bottom-0 justify-start">
+				<h1 class="article-title-cover text-center mx-6 my-6 text-second-text-color bg-background-color-transparent px-4 py-3 text-3xl sm:text-4xl md:text-5xl font-semibold backdrop-blur-lg rounded-xl border border-border-color ">DMCA 科普：一封邮件如何让 GitHub 项目一夜消失</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/img/profile.png">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Wavky</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">距离退休还剩: 29年</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-13 12:00</span>
+        <span class="mobile">2026-12-13 12:00</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-13 17:34:14</span>
+            <span class="mobile">2026-12-13 17:34:14</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/%E7%A7%91%E6%99%AE/">科普</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%89%88%E6%9D%83/">版权</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%BC%80%E6%BA%90/">开源</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+        <span class="article-wordcount article-meta-item">
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6.3k Words</span>
+        </span>
+    
+    
+        <span class="article-min2read article-meta-item">
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>21 Mins</span>
+        </span>
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<p>逛 GitHub 的时候，偶尔会点进一个仓库，看到的不是代码，而是这样一个页面：</p>
+<p><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/dmca-explained/dmca-takedown.jpg"
+                      alt="GitHub 上被 DMCA 下架的仓库页面"
+                ></p>
+<p>一个几万 Star 的项目，可能就这样一夜消失。背后通常没有法院判决，也没有警察上门，只有一封发给 GitHub 的邮件。这封邮件的依据，就是美国的 <strong>DMCA</strong>。</p>
+<p>本文聊聊 DMCA 是什么、为什么这么好用（以及容易被滥用）、历史上有哪些著名事件、中国又是怎么做的，最后看看被下架的项目通常去了哪里。</p>
+<hr>
+<h2 id="先讲一个故事：youtube-dl-事件"><a href="#先讲一个故事：youtube-dl-事件" class="headerlink" title="先讲一个故事：youtube-dl 事件"></a>先讲一个故事：youtube-dl 事件</h2><p>2020 年 10 月 23 日，美国唱片业协会（RIAA）向 GitHub 发出 DMCA 通知，要求下架 <strong>youtube-dl</strong>。这是一个命令行视频下载工具，开源十多年，被无数项目当作依赖，连不少新闻机构都在用它存档视频。</p>
+<p>RIAA 的理由很特别：它没说 youtube-dl 包含盗版内容，而是说它<strong>规避了 YouTube 的技术保护措施</strong>，并且测试用例里引用了几首有版权的流行歌曲 MV。GitHub 当天就下架了仓库，连同十几个 fork。</p>
+<p>结果引发了典型的 <strong>Streisand 效应</strong>（越想压下去的东西越火）：有人把源码塞进推文图片里，有人把它塞进了 GitHub 自己用来公示 DMCA 通知的仓库里，各种镜像更是遍地开花。电子前哨基金会（EFF）代表开发者给 GitHub 写了一封法律意见书，指出 youtube-dl 并没有破解任何加密，只是读取 YouTube 公开下发的数据。</p>
+<p>11 月 16 日，GitHub 恢复了仓库，并宣布了几项改变：</p>
+<ul>
+<li>涉及“反规避”条款的 DMCA 通知，交由技术和法律专家人工审核，不再直接照单执行；</li>
+<li>有疑问时偏向开发者一方，先给开发者修改的机会；</li>
+<li>拿出 100 万美元设立开发者法律援助基金。</li>
+</ul>
+<p>这个故事几乎包含了 DMCA 的所有要素：一封邮件就能下架、平台怕担责先删再说、“反规避”条款的威力、以及社区的反弹。下面一个个拆开讲。</p>
+<hr>
+<h2 id="DMCA-是什么"><a href="#DMCA-是什么" class="headerlink" title="DMCA 是什么"></a>DMCA 是什么</h2><p><strong>DMCA</strong>，全称 <em>Digital Millennium Copyright Act</em>，《数字千年版权法》，1998 年 10 月由克林顿签署生效。它是美国为落实 1996 年世界知识产权组织（WIPO）《版权条约》而制定的，核心有两块，方向正好相反：</p>
+<table>
+<thead>
+<tr>
+<th align="center"></th>
+<th align="center">第一章：反规避条款</th>
+<th align="center">第二章：避风港条款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">法条</td>
+<td align="center">17 U.S.C. § 1201</td>
+<td align="center">17 U.S.C. § 512（OCILLA）</td>
+</tr>
+<tr>
+<td align="center">一句话</td>
+<td align="center">绕过 DRM 本身就违法</td>
+<td align="center">平台照规矩删帖就不担责</td>
+</tr>
+<tr>
+<td align="center">对谁有利</td>
+<td align="center">版权方</td>
+<td align="center">平台（以及间接地，用户）</td>
+</tr>
+<tr>
+<td align="center">典型争议</td>
+<td align="center">破解、模拟器、下载工具</td>
+<td align="center">滥发通知、误删</td>
+</tr>
+</tbody></table>
+<h3 id="避风港：为什么平台“先删再说”"><a href="#避风港：为什么平台“先删再说”" class="headerlink" title="避风港：为什么平台“先删再说”"></a>避风港：为什么平台“先删再说”</h3><p>在 DMCA 之前，网站上用户传了盗版内容，网站要不要负责，是一个很模糊的问题。如果答案是“要”，那 YouTube、GitHub 这种用户生成内容的平台根本没法存在。</p>
+<p>DMCA 第 512 条给了平台一个<strong>避风港</strong>：只要平台满足几个条件，就不用为用户上传的侵权内容承担赔偿责任。其中最关键的就是<strong>通知—删除（Notice and Takedown）</strong> 流程：</p>
+<div style="max-width:560px;margin:1.6em auto;font-size:15px;line-height:1.5;">
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;opacity:.75;margin-bottom:12px;"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(229,72,77,.55);margin-right:5px;"></span>版权方</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(56,139,253,.55);margin-right:5px;"></span>平台</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(46,160,67,.55);margin-right:5px;"></span>上传者</span></div>
+<div style="padding:10px 16px;border-radius:10px;border:1px solid rgba(229,72,77,.5);background:rgba(229,72,77,.1);"><b>① 版权方发出 DMCA 通知</b><div style="font-size:13px;opacity:.7;">不经法院，也不需要提交证据</div></div>
+<div style="text-align:center;opacity:.45;line-height:1.7;">▼</div>
+<div style="padding:10px 16px;border-radius:10px;border:1px solid rgba(56,139,253,.5);background:rgba(56,139,253,.1);"><b>② 平台迅速删除内容，并通知上传者</b><div style="font-size:13px;opacity:.7;">删了就受避风港保护，所以“先删再说”</div></div>
+<div style="text-align:center;opacity:.45;line-height:1.7;">▼</div>
+<div style="padding:10px 16px;border-radius:10px;border:1px solid rgba(46,160,67,.5);background:rgba(46,160,67,.1);"><b>③ 上传者提交反通知（Counter-notice）</b><div style="font-size:13px;opacity:.7;">需要实名和地址，并同意接受美国联邦法院管辖</div></div>
+<div style="text-align:center;opacity:.45;line-height:1.7;">▼</div>
+<div style="padding:10px 16px;border-radius:10px;border:1px solid rgba(56,139,253,.5);background:rgba(56,139,253,.1);"><b>④ 平台把反通知转给版权方</b><div style="font-size:13px;opacity:.7;">等待 10～14 个工作日</div></div>
+<div style="text-align:center;opacity:.45;line-height:1.7;">▼</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;">
+<div style="flex:1;min-width:200px;padding:10px 16px;border-radius:10px;border:1px dashed rgba(229,72,77,.6);background:rgba(229,72,77,.06);"><b>版权方起诉</b><div style="font-size:13px;opacity:.7;">交给法院裁决，内容保持下架</div></div>
+<div style="flex:1;min-width:200px;padding:10px 16px;border-radius:10px;border:1px dashed rgba(56,139,253,.6);background:rgba(56,139,253,.06);"><b>版权方没有起诉</b><div style="font-size:13px;opacity:.7;">平台恢复内容</div></div>
+</div>
+</div>
+
+<p>注意其中的不对称：</p>
+<ul>
+<li><strong>发通知的门槛很低</strong>。只要写明作品、侵权位置、联系方式，再加一句“我善意相信这是侵权”的声明就行，不需要法院参与，也不需要证据审查。</li>
+<li><strong>平台没有动力去审查</strong>。删了，平台就安全；不删而事后被认定侵权，平台就要一起赔。理性的选择只有一个：收到就删。</li>
+<li><strong>反通知的代价不低</strong>。上传者需要提供真实姓名和地址，并同意接受美国联邦法院管辖。对一个匿名的开源开发者来说，这一步往往就劝退了。</li>
+</ul>
+<p>所以 DMCA 在实际运作中，几乎就是“一封邮件，立即下架”。</p>
+<h3 id="反规避：连“开锁工具”都不行"><a href="#反规避：连“开锁工具”都不行" class="headerlink" title="反规避：连“开锁工具”都不行"></a>反规避：连“开锁工具”都不行</h3><p>第 1201 条更激进：它禁止<strong>规避</strong>有效控制作品访问的技术措施（也就是 DRM），还禁止<strong>制造和传播</strong>主要用于规避的工具。</p>
+<p>这意味着即便你买了正版 DVD，自己写个程序破解加密拿来备份，从法条字面看也违法；而把这个程序发到网上，就更违法了。这和传统版权法“侵权行为才违法”的思路很不一样：在这里，<strong>工具本身</strong>就可能违法。</p>
+<p>为了缓解这一条的副作用，美国国会图书馆每三年审议一次<strong>豁免清单</strong>。比如手机越狱（2010 年起）、为修理而破解农机和汽车固件、学术安全研究、保存老游戏等，都陆续被列入过豁免。但豁免只覆盖“自己动手”，<strong>分发工具</strong>通常仍不在豁免之内。</p>
+<hr>
+<h2 id="那些年的著名事件"><a href="#那些年的著名事件" class="headerlink" title="那些年的著名事件"></a>那些年的著名事件</h2><h3 id="DeCSS-与“非法质数”（1999）"><a href="#DeCSS-与“非法质数”（1999）" class="headerlink" title="DeCSS 与“非法质数”（1999）"></a>DeCSS 与“非法质数”（1999）</h3><p>DVD 用一种叫 CSS 的加密方式防拷贝。1999 年，15 岁的挪威少年 Jon Johansen 参与发布了 <strong>DeCSS</strong>，让 Linux 用户也能播放自己买的 DVD。美国电影协会随即在美国起诉转载 DeCSS 的网站，黑客杂志《2600》因为发了下载链接而败诉。</p>
+<p>Johansen 本人在挪威被起诉，但两次审判均被判无罪，从此被人称为“DVD Jon”。这件事让大家意识到一个荒诞的问题：DeCSS 的代码可以编码成一个数，那<strong>发布这个数是否违法？</strong> 后来真有人找到了一个能解码出 DeCSS 程序的质数，史称“非法质数”。</p>
+<h3 id="Adobe-与-Sklyarov-被捕（2001）"><a href="#Adobe-与-Sklyarov-被捕（2001）" class="headerlink" title="Adobe 与 Sklyarov 被捕（2001）"></a>Adobe 与 Sklyarov 被捕（2001）</h3><p>俄罗斯程序员 Dmitry Sklyarov 所在公司 ElcomSoft 开发了能去除 Adobe 电子书加密的软件。2001 年他到拉斯维加斯 DEF CON 大会做演讲，会后在酒店被 FBI 逮捕，成为首个依据 DMCA 被刑事起诉的人。这款软件在俄罗斯开发销售，完全合法，但他人在美国。</p>
+<p>此事引发全球程序员抗议，Adobe 后来撤回了支持。2002 年陪审团判 ElcomSoft 无罪。这件事告诉大家：<strong>DMCA 管不到外国，但你人到了美国，它就能管到你。</strong></p>
+<h3 id="一串十六进制数引发的网络暴动（2007）"><a href="#一串十六进制数引发的网络暴动（2007）" class="headerlink" title="一串十六进制数引发的网络暴动（2007）"></a>一串十六进制数引发的网络暴动（2007）</h3><p>2007 年，HD DVD 的 AACS 加密主密钥被人提取出来，就是一串以 <code>09 F9</code> 开头的十六进制数。版权方向各大网站发 DMCA 通知删帖，当时最火的社区 Digg 照做了，结果用户暴动：首页被这串数字刷屏，有人把它写进歌里、印在 T 恤上。Digg 最终投降，创始人公开表示“宁可战斗到倒下”。又一次 Streisand 效应。</p>
+<h3 id="跳舞的婴儿（2007）"><a href="#跳舞的婴儿（2007）" class="headerlink" title="跳舞的婴儿（2007）"></a>跳舞的婴儿（2007）</h3><p>一位母亲上传了一段 29 秒的视频：她的孩子在厨房里随着 Prince 的歌《Let’s Go Crazy》跳舞，背景音乐几乎听不清。环球音乐发 DMCA 通知把它下架。</p>
+<p>EFF 帮这位母亲反诉，官司打了将近十年，最终法院确立了一个原则：<strong>版权方在发通知之前，必须先考虑“合理使用”</strong>。可惜判决对“考虑”的要求很宽松，现实中对滥发通知的约束有限。</p>
+<h3 id="Yuzu-与八千多个-fork（2024）"><a href="#Yuzu-与八千多个-fork（2024）" class="headerlink" title="Yuzu 与八千多个 fork（2024）"></a>Yuzu 与八千多个 fork（2024）</h3><p>Yuzu 是一款 Nintendo Switch 开源模拟器。2024 年 2 月，任天堂起诉其开发团队，理由正是第 1201 条：模拟器需要用户提供破解后的密钥才能运行游戏，相当于协助规避。不到一个月，开发团队就与任天堂和解，赔偿 240 万美元，停止开发并交出域名。</p>
+<p>之后任天堂又向 GitHub 发出 DMCA 通知，<strong>一次性下架了八千多个 Yuzu 的 fork</strong>。这也说明了一点：在 GitHub 上 fork 一个项目做“备份”，在 DMCA 面前并不保险。</p>
+<h3 id="Z-Library：离岸也有边界（2022）"><a href="#Z-Library：离岸也有边界（2022）" class="headerlink" title="Z-Library：离岸也有边界（2022）"></a>Z-Library：离岸也有边界（2022）</h3><p>不是所有故事都是 DMCA 邮件那么温和。电子书站 Z-Library 长年无视版权投诉，2022 年 11 月，美国司法部以刑事版权侵权和洗钱等罪名查封了它的二百多个域名，两名俄罗斯籍运营者在阿根廷被捕。</p>
+<p>这件事的教训是：DMCA 通知是<strong>民事</strong>层面的商业手段，对“无视 DMCA”的服务商无效；但一旦升级为<strong>刑事案件</strong>，执法机关会通过域名注册局、国际司法协助等渠道出手，离岸部署并不是护身符。</p>
+<hr>
+<h2 id="为什么-DMCA-只对“美国的东西”有效"><a href="#为什么-DMCA-只对“美国的东西”有效" class="headerlink" title="为什么 DMCA 只对“美国的东西”有效"></a>为什么 DMCA 只对“美国的东西”有效</h2><p>DMCA 是美国法律，按理说只管美国。但它的实际影响遍布全球，原因是互联网的大量基础设施都在美国或受美国影响：</p>
+<ul>
+<li><strong>代码托管</strong>：GitHub（微软）、GitLab.com 都是美国公司；</li>
+<li><strong>云服务</strong>：AWS、Google Cloud、Azure、DigitalOcean；</li>
+<li><strong>域名</strong>：<code>.com</code>、<code>.net</code> 的注册局 Verisign 是美国公司，<code>.org</code> 的注册局也在美国；不少热门后缀的注册局也设在美国或英国；</li>
+<li><strong>CDN 与 DNS</strong>：Cloudflare 等；</li>
+<li><strong>支付</strong>：PayPal、Stripe、Visa、Mastercard。</li>
+</ul>
+<p>只要你的项目链路中<strong>任何一环</strong>在美国公司手里，版权方就可以挑最软的那一环下手。反过来，如果每一环都不在美国法律管辖内，一封 DMCA 邮件就只是一封邮件，对方可以合法地不予理睬，只执行<strong>本国法院</strong>的裁定。</p>
+<p>其他国家也有类似的“通知—删除”制度，比如中国的《信息网络传播权保护条例》、日本的《提供者责任限制法》、欧盟的《数字化单一市场版权指令》（著名的第 17 条“上传过滤器”），但它们各管各的，并不自动承认 DMCA 通知。这就是“抗 DMCA 部署”这类话题的法律基础。中国的情况比较特殊，下一节单独展开。</p>
+<hr>
+<h2 id="中国的态度和机制"><a href="#中国的态度和机制" class="headerlink" title="中国的态度和机制"></a>中国的态度和机制</h2><p>中国不承认美国 DMCA 通知的效力，但这并不代表中国是“抗投诉”的好去处。恰恰相反，在各种“抗投诉部署”清单里，中国大陆通常被列在<strong>高风险</strong>一栏。原因是中国有一套自己的版权规则，而且执行起来比美国多了好几层。</p>
+<h3 id="同样有“通知—删除”"><a href="#同样有“通知—删除”" class="headerlink" title="同样有“通知—删除”"></a>同样有“通知—删除”</h3><p>中国的避风港制度和 DMCA 几乎是同一个思路：</p>
+<ul>
+<li><strong>2006 年《信息网络传播权保护条例》</strong> 引入了“通知—删除”规则：权利人向平台发通知，平台及时删除就可以免责；被投诉方也可以提交“反通知”要求恢复。</li>
+<li><strong>2021 年施行的《民法典》</strong>（第 1195～1197 条）把这套规则写进了基本法律，并且比 DMCA 多了一步：平台收到反通知后转告权利人，权利人要在合理期限内<strong>投诉或起诉</strong>，否则平台就得恢复内容。</li>
+<li><strong>“红旗原则”</strong>：如果侵权明显得像一面飘扬的红旗（比如热门新片刚上映就被完整上传到首页推荐位），平台就不能装作不知道，没收到通知也要承担责任。这条在国内判例里用得相当多，平台的注意义务实际上比美国更重。</li>
+</ul>
+<h3 id="同样有“反规避”，而且可以入刑"><a href="#同样有“反规避”，而且可以入刑" class="headerlink" title="同样有“反规避”，而且可以入刑"></a>同样有“反规避”，而且可以入刑</h3><p>2020 年修订的《著作权法》明确禁止故意避开或破坏技术措施，也禁止制造、提供主要用于规避的工具和服务，同时列了几种例外，比如教学科研、加密研究、为残障人士提供作品等。</p>
+<p>更重的是刑法。2021 年的《刑法修正案（十一）》修改了侵犯著作权罪：把<strong>规避技术措施</strong>也列为犯罪行为之一，最高刑期从 7 年提高到 <strong>10 年</strong>。在美国，DMCA 的反规避条款大多以民事诉讼解决，刑事起诉是少数；在中国，情节严重的直接就是刑事案件。</p>
+<h3 id="多出来的几层：行政执法、实名制和属人管辖"><a href="#多出来的几层：行政执法、实名制和属人管辖" class="headerlink" title="多出来的几层：行政执法、实名制和属人管辖"></a>多出来的几层：行政执法、实名制和属人管辖</h3><p>和美国比，中国的版权保护多出了几条美国没有的路径：</p>
+<ul>
+<li><strong>行政执法</strong>。版权局等部门可以不经法院直接查处、罚款。每年的“剑网行动”专项整治网络盗版，已经持续了将近二十年。2014 年，快播就因为盗版问题被深圳的市场监管部门罚款 2.6 亿元，这还是在后来的刑事案件之前。</li>
+<li><strong>实名制</strong>。在中国大陆架设网站要做 ICP 备案，域名注册、云服务器、手机号、支付全部实名。后文会讲到的“每一层都不留真实身份”，在大陆的基础设施上根本无从谈起。</li>
+<li><strong>属人管辖</strong>。中国刑法对中国公民在境外的犯罪行为同样有管辖权。把服务器和域名都放到海外，可以挡住美国的 DMCA 邮件，却挡不住国内的刑事追诉：人在国内，离岸部署就形同虚设。</li>
+</ul>
+<p>一个典型案例是<strong>人人影视</strong>。这个运营了十几年的字幕组网站，2021 年初被上海警方查处，负责人以侵犯著作权罪被判刑三年半，并处罚金。无论服务器放在哪里，只要运营者人在国内，就逃不出国内法律的管辖。</p>
+<h3 id="互联网法院和区块链存证"><a href="#互联网法院和区块链存证" class="headerlink" title="互联网法院和区块链存证"></a>互联网法院和区块链存证</h3><p>近几年，中国在版权纠纷的“效率”上走得很快：杭州、北京、广州先后设立了<strong>互联网法院</strong>，起诉、举证、开庭都可以在线完成；法院也认可区块链存证，权利人截个图、录个屏就能固定证据。这让小额、批量的版权维权变得很便宜，某种程度上，它扮演了美国“一封 DMCA 邮件”的角色，只不过背后是真正的法院判决。</p>
+<h3 id="小结：中美对比"><a href="#小结：中美对比" class="headerlink" title="小结：中美对比"></a>小结：中美对比</h3><table>
+<thead>
+<tr>
+<th align="center"></th>
+<th align="center">美国</th>
+<th align="center">中国</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">避风港规则</td>
+<td align="center">DMCA 第 512 条</td>
+<td align="center">《信息网络传播权保护条例》《民法典》</td>
+</tr>
+<tr>
+<td align="center">反通知后</td>
+<td align="center">权利人 10～14 个工作日内不起诉就恢复</td>
+<td align="center">权利人在合理期限内不投诉、不起诉就恢复</td>
+</tr>
+<tr>
+<td align="center">平台注意义务</td>
+<td align="center">较轻，基本收到通知才删</td>
+<td align="center">较重，“红旗原则”下明显侵权也要负责</td>
+</tr>
+<tr>
+<td align="center">反规避</td>
+<td align="center">民事为主，刑事起诉少见</td>
+<td align="center">民事、行政、刑事都有，最高可判 10 年</td>
+</tr>
+<tr>
+<td align="center">行政执法</td>
+<td align="center">基本没有</td>
+<td align="center">版权局可直接查处罚款，有年度专项行动</td>
+</tr>
+<tr>
+<td align="center">身份可隐藏程度</td>
+<td align="center">取决于各环节服务商</td>
+<td align="center">基础设施全面实名，且有属人管辖</td>
+</tr>
+<tr>
+<td align="center">对外国通知</td>
+<td align="center">DMCA 只管美国</td>
+<td align="center">不承认 DMCA，只适用中国法律</td>
+</tr>
+</tbody></table>
+<p>所以对中国开发者来说，“抗 DMCA”只解决了一半问题：它挡得住美国版权方，挡不住国内的权利人和执法机关。</p>
+<hr>
+<h2 id="被下架之后，项目都去了哪里"><a href="#被下架之后，项目都去了哪里" class="headerlink" title="被下架之后，项目都去了哪里"></a>被下架之后，项目都去了哪里</h2><p>一个项目被 DMCA 赶出 GitHub 后，开发者大致有三种选择，按现实中的比例从高到低：</p>
+<table>
+<thead>
+<tr>
+<th align="center">层级</th>
+<th align="center">大致占比</th>
+<th align="center">典型项目</th>
+<th align="center">常见做法</th>
+<th align="center">为什么够用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>轻量迁移</strong></td>
+<td align="center">~75%</td>
+<td align="center">视频下载器、爬虫、API 逆向、小众插件</td>
+<td align="center">换到 <strong>Codeberg</strong>（德国非营利平台）或自建 Gitea；普通域名 + 普通 VPS</td>
+<td align="center">多数版权方发自动化 DMCA 只是为了让项目离开 GitHub 首页的曝光，懒得跨平台继续追</td>
+</tr>
+<tr>
+<td align="center"><strong>半离岸</strong></td>
+<td align="center">~20%</td>
+<td align="center">模拟器分支、流媒体解析工具、游戏 Mod 与私服</td>
+<td align="center">离岸注册商买 <code>.is</code> &#x2F; <code>.to</code> 之类的域名，租冰岛、摩尔多瓦等地的 VPS 自建 Gitea</td>
+<td align="center">足以挡住绝大多数商业律师函，成本低，开发者无需隐藏日常身份</td>
+</tr>
+<tr>
+<td align="center"><strong>全套离岸</strong></td>
+<td align="center">~5%</td>
+<td align="center">商业软件破解补丁、盗版影视和电子书资源站、游戏密钥提取和 DRM 绕过工具、争议较大的安全工具</td>
+<td align="center">每一层都选非美国法域，用加密货币付款，并做严格的身份隔离</td>
+<td align="center">面对任天堂、索尼、好莱坞这类法务资源雄厚的对手，任何一环出问题都可能招来跨国诉讼</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>youtube-dl 的后继者 yt-dlp 如今仍在 GitHub 上活跃；而部分模拟器项目则选择了自建托管。可见最常见、也最有效的第一步，往往不是“躲”，而是<strong>先用反通知和法律援助争取</strong>。</p>
+</blockquote>
+<h3 id="部署链路的每一层"><a href="#部署链路的每一层" class="headerlink" title="部署链路的每一层"></a>部署链路的每一层</h3><p>把一个网站或代码仓库拆开看，从版权方的角度，每一层都是一个潜在的“下手点”。所谓“抗 DMCA 部署”，就是逐层检查这些点落在谁的管辖下：</p>
+<table>
+<thead>
+<tr>
+<th align="center">层级</th>
+<th align="center">抗投诉能力较强的选择</th>
+<th align="center">机制</th>
+<th align="center">容易被投诉打穿的选择</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><strong>机房所在法域</strong></td>
+<td align="center">冰岛、瑞士、摩尔多瓦、俄罗斯等</td>
+<td align="center">DMCA 无域外效力，当地服务商通常只执行本国法院裁定</td>
+<td align="center">美国，以及版权执法严格的德国、日本等</td>
+</tr>
+<tr>
+<td align="center"><strong>域名后缀（注册局）</strong></td>
+<td align="center"><code>.is</code>（冰岛）、<code>.ch</code>（瑞士）、<code>.ru</code>（俄罗斯）、<code>.to</code>（汤加）等国家后缀</td>
+<td align="center">由非美国注册局独立管理，外国机构难以直接要求冻结域名</td>
+<td align="center"><code>.com</code>、<code>.net</code>、<code>.org</code>，以及注册局在美英的热门后缀</td>
+</tr>
+<tr>
+<td align="center"><strong>域名注册商</strong></td>
+<td align="center">Njalla、OrangeWebsite、FlokiNET 等离岸注册商</td>
+<td align="center">位于离岸或注重隐私的法域，不处理单方面的商业 DMCA 邮件</td>
+<td align="center">GoDaddy、Namecheap、Cloudflare、Porkbun 等美国注册商</td>
+</tr>
+<tr>
+<td align="center"><strong>服务器托管</strong></td>
+<td align="center">FlokiNET、AlexHost、OrangeWebsite 等标榜“DMCA Ignored”的服务商</td>
+<td align="center">公开声明只认当地司法令</td>
+<td align="center">AWS、GCP、Azure、DigitalOcean，以及对投诉响应很快的 Hetzner 等</td>
+</tr>
+<tr>
+<td align="center"><strong>DNS 与 CDN</strong></td>
+<td align="center">注册商自带解析、自建 DNS、自建反向代理</td>
+<td align="center">不把流量交给会响应 DMCA 的第三方</td>
+<td align="center">Cloudflare：收到投诉会转给源站托管商，并向投诉方提供托管商信息</td>
+</tr>
+<tr>
+<td align="center"><strong>代码托管</strong></td>
+<td align="center">Codeberg、自建 Gitea &#x2F; Forgejo</td>
+<td align="center">脱离美国平台</td>
+<td align="center">GitHub、GitLab.com</td>
+</tr>
+<tr>
+<td align="center"><strong>支付方式</strong></td>
+<td align="center">加密货币，尤其是隐私币</td>
+<td align="center">不经过银行和支付公司，付款记录不和实名账户绑定</td>
+<td align="center">PayPal、Stripe、实名信用卡</td>
+</tr>
+<tr>
+<td align="center"><strong>注册邮箱</strong></td>
+<td align="center">ProtonMail、Tuta 等注重隐私的加密邮箱，注册时不绑手机号</td>
+<td align="center">注册商、服务商的账号都靠邮箱登录和接收通知，邮箱一旦实名，前面几层都白搭</td>
+<td align="center">常用的个人邮箱、工作邮箱，绑定了手机号的邮箱</td>
+</tr>
+<tr>
+<td align="center"><strong>访问链路</strong></td>
+<td align="center">Tor、不记录日志的代理或 VPN</td>
+<td align="center">登录服务器、注册商后台时不暴露自己的真实 IP，服务商的访问日志里留不下家庭或公司网络的痕迹</td>
+<td align="center">用家里或公司的网络直连服务器和后台</td>
+</tr>
+</tbody></table>
+<p>几个容易被忽略的点：</p>
+<ul>
+<li><strong>“DMCA Ignored”不等于无法无天</strong>。这些服务商只是不理会<strong>美国</strong>的商业通知，冰岛、瑞士本身都有完善的版权法，当地法院的判决它们照样执行；儿童色情、诈骗、恶意软件等内容几乎所有离岸服务商都会严查。</li>
+<li><strong>俄罗斯是个特殊选项</strong>。它和美国之间几乎没有版权方面的司法协作，美国的 DMCA 通知、甚至美国法院的判决在那里都很难落地，所以 <code>.ru</code> 域名和俄罗斯机房长期是“抗投诉”清单上的常客。但俄罗斯有自己的反盗版法，本国版权方投诉后，监管机构可以直接让运营商封锁网站；再加上支付、网络连通性和政治风险，它更像是“换一个管辖者”，而不是“没有管辖者”。</li>
+<li><strong>短板效应</strong>。机房在冰岛，域名却是 <code>.com</code>；或者服务器离岸，前面却套了一层 Cloudflare，那么投诉方只要找最弱的那一层就行。</li>
+<li><strong>身份比服务器更重要</strong>。像 Sklyarov 和 Z-Library 的例子，最终出问题的都是“人”而不是“机器”。很多开发者被溯源，靠的是 Git 提交记录里的真实邮箱、注册账号用的手机号、付款用的信用卡。</li>
+</ul>
+<h3 id="加密货币在这里扮演什么角色"><a href="#加密货币在这里扮演什么角色" class="headerlink" title="加密货币在这里扮演什么角色"></a>加密货币在这里扮演什么角色</h3><p>前面几层解决的是“投诉找不找得到下手点”，而付款这一环解决的是另一个问题：<strong>能不能顺着钱找到人</strong>。</p>
+<p>买域名、租服务器都要付钱。如果用信用卡或 PayPal，账单上就是实名，版权方一旦走到诉讼这一步，可以申请法院向支付公司调取记录。支付公司本身也会受版权方施压：曾经有不少盗版站点，不是被下架，而是被 Visa、PayPal 切断收款而活不下去。所以“抗投诉”的离岸服务商几乎都原生支持加密货币付款，有的甚至只收加密货币。</p>
+<p>加密货币在这里起两个作用：</p>
+<ul>
+<li><strong>绕开金融中介</strong>。付款不经过银行和支付公司，也就没有一个可以被施压“停止服务”的第三方。</li>
+<li><strong>切断实名关联</strong>。服务商收到的只是一笔链上转账，不需要知道付款人是谁。</li>
+</ul>
+<p>但它并不是天然匿名的，这一点常被误解：</p>
+<ul>
+<li><strong>主流加密货币是“化名”而不是“匿名”</strong>。每一笔转账都永久公开记录在链上，任何人都能查到钱从哪个地址流向哪个地址。专业的链上分析公司可以把大量地址聚类、关联，执法机构正是靠这种方式追查过不少暗网市场。</li>
+<li><strong>隐私币的思路不同</strong>。它在协议层面隐藏了发送方、接收方和金额，链上分析很难追踪，所以在离岸托管圈子里格外受欢迎；也正因为如此，不少国家的交易所已将其下架，买入和兑换本身就变得麻烦。</li>
+<li><strong>真正的薄弱点在出入口</strong>。加密货币最终要和法币兑换，而正规交易所都要求实名认证（KYC）。只要钱曾经从实名账户流出或流入，链上的“化名”就可能被还原成真人。</li>
+</ul>
+<p><strong>交易所分两类，隐私程度天差地别</strong>：</p>
+<table>
+<thead>
+<tr>
+<th align="center"></th>
+<th align="center">实名交易所（中心化，CEX）</th>
+<th align="center">非实名交易所（去中心化 DEX、免 KYC 兑换服务）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center">运作方式</td>
+<td align="center">公司运营，用户把钱存在平台账户里，由平台撮合买卖</td>
+<td align="center">DEX 是链上的智能合约，用自己的钱包直接交换，没有账户；免 KYC 服务是小型平台，填个收款地址就能兑换</td>
+</tr>
+<tr>
+<td align="center">身份要求</td>
+<td align="center">注册就要上传证件、人脸识别</td>
+<td align="center">不需要身份信息</td>
+</tr>
+<tr>
+<td align="center">能否兑换法币</td>
+<td align="center">可以，直接连接银行卡</td>
+<td align="center">DEX 基本只能币换币；免 KYC 服务大多也不碰法币</td>
+</tr>
+<tr>
+<td align="center">对执法的配合</td>
+<td align="center">受金融监管，会按要求提交用户资料、冻结账户</td>
+<td align="center">没有可以调取的用户资料，但链上记录照样公开</td>
+</tr>
+<tr>
+<td align="center">风险</td>
+<td align="center">隐私最弱</td>
+<td align="center">没有监管兜底，跑路、冻结资金、被骗都只能自认；监管机构也在持续施压，不少服务被迫关停或加上实名</td>
+</tr>
+</tbody></table>
+<p>所以在“全套离岸”的玩法里，避开实名交易所、改走非实名渠道兑换，是付款链路上最关键的一环。但只要资金在某个时刻经过了实名交易所，比如最初就是从那里买的币，这条线索就一直留在链上。</p>
+<p>换句话说，加密货币只是把“支付公司这个下手点”去掉了，它能提供多少隐私，取决于资金从头到尾经过了哪些环节。这又回到了前面那条：身份比服务器更重要。</p>
+<hr>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>DMCA 的初衷，是在“版权方的利益”和“互联网平台的生存”之间找一个平衡：平台得到避风港，版权方得到快速下架的手段。二十多年过去，它确实让 YouTube、GitHub 这样的平台得以存在，但也让“一封邮件就能抹掉一个项目”成了常态，而举证和抗辩的成本几乎全落在了被投诉的一方。</p>
+<p>了解它的运作方式，至少能让我们在遇到下架时知道：</p>
+<ol>
+<li>平台删除不等于法院认定侵权；</li>
+<li>有反通知这条路，也有 EFF、GitHub 开发者基金这样的援助渠道；</li>
+<li>法律管辖有边界，但这个边界远比想象中复杂，<strong>越界的代价也由自己承担</strong>。</li>
+</ol>
+<blockquote>
+<p>本文仅作知识科普，不构成法律建议，也不鼓励任何侵犯版权的行为。各国版权法差异很大，涉及具体问题请咨询专业律师。</p>
+</blockquote>
+
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>Title:</strong> DMCA 科普：一封邮件如何让 GitHub 项目一夜消失</li>
+        <li><strong>Author:</strong> Wavky</li>
+        <li><strong>Created at
+                :</strong> 2026-12-13 12:00:00</li>
+        
+            <li>
+                <strong>Updated at
+                    :</strong> 2026-12-13 17:34:14
+            </li>
+        
+        <li>
+            <strong>Link:</strong> https://wavky.com//dmca-explained/
+        </li>
+        <li>
+            <strong>
+                License:
+            </strong>
+            
+
+            
+                All Rights Reserved &#169; Wavky
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%BD%91%E7%BB%9C/">#网络</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%89%88%E6%9D%83/">#版权</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%BC%80%E6%BA%90/">#开源</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+			
+			
+			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="next" rel="next" href="/yuyi/">
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">邮译：在网页邮箱里双语阅读英文邮件</span>
+						<span class="post-nav-item">Next posts</span>
+					</span>
+					<span class="right arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-right"></i>
+					</span>
+				</a>
+			</div>
+			
+		</div>
+		
+
+
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">On this page</div>
+		<div class="page-title">DMCA 科普：一封邮件如何让 GitHub 项目一夜消失</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E8%AE%B2%E4%B8%80%E4%B8%AA%E6%95%85%E4%BA%8B%EF%BC%9Ayoutube-dl-%E4%BA%8B%E4%BB%B6"><span class="nav-text">先讲一个故事：youtube-dl 事件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DMCA-%E6%98%AF%E4%BB%80%E4%B9%88"><span class="nav-text">DMCA 是什么</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%BF%E9%A3%8E%E6%B8%AF%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%B9%B3%E5%8F%B0%E2%80%9C%E5%85%88%E5%88%A0%E5%86%8D%E8%AF%B4%E2%80%9D"><span class="nav-text">避风港：为什么平台“先删再说”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%8D%E8%A7%84%E9%81%BF%EF%BC%9A%E8%BF%9E%E2%80%9C%E5%BC%80%E9%94%81%E5%B7%A5%E5%85%B7%E2%80%9D%E9%83%BD%E4%B8%8D%E8%A1%8C"><span class="nav-text">反规避：连“开锁工具”都不行</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%A3%E4%BA%9B%E5%B9%B4%E7%9A%84%E8%91%97%E5%90%8D%E4%BA%8B%E4%BB%B6"><span class="nav-text">那些年的著名事件</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#DeCSS-%E4%B8%8E%E2%80%9C%E9%9D%9E%E6%B3%95%E8%B4%A8%E6%95%B0%E2%80%9D%EF%BC%881999%EF%BC%89"><span class="nav-text">DeCSS 与“非法质数”（1999）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Adobe-%E4%B8%8E-Sklyarov-%E8%A2%AB%E6%8D%95%EF%BC%882001%EF%BC%89"><span class="nav-text">Adobe 与 Sklyarov 被捕（2001）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%B2%E5%8D%81%E5%85%AD%E8%BF%9B%E5%88%B6%E6%95%B0%E5%BC%95%E5%8F%91%E7%9A%84%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%A8%EF%BC%882007%EF%BC%89"><span class="nav-text">一串十六进制数引发的网络暴动（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%B3%E8%88%9E%E7%9A%84%E5%A9%B4%E5%84%BF%EF%BC%882007%EF%BC%89"><span class="nav-text">跳舞的婴儿（2007）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Yuzu-%E4%B8%8E%E5%85%AB%E5%8D%83%E5%A4%9A%E4%B8%AA-fork%EF%BC%882024%EF%BC%89"><span class="nav-text">Yuzu 与八千多个 fork（2024）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Z-Library%EF%BC%9A%E7%A6%BB%E5%B2%B8%E4%B9%9F%E6%9C%89%E8%BE%B9%E7%95%8C%EF%BC%882022%EF%BC%89"><span class="nav-text">Z-Library：离岸也有边界（2022）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88-DMCA-%E5%8F%AA%E5%AF%B9%E2%80%9C%E7%BE%8E%E5%9B%BD%E7%9A%84%E4%B8%9C%E8%A5%BF%E2%80%9D%E6%9C%89%E6%95%88"><span class="nav-text">为什么 DMCA 只对“美国的东西”有效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E5%9B%BD%E7%9A%84%E6%80%81%E5%BA%A6%E5%92%8C%E6%9C%BA%E5%88%B6"><span class="nav-text">中国的态度和机制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E9%80%9A%E7%9F%A5%E2%80%94%E5%88%A0%E9%99%A4%E2%80%9D"><span class="nav-text">同样有“通知—删除”</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%A0%B7%E6%9C%89%E2%80%9C%E5%8F%8D%E8%A7%84%E9%81%BF%E2%80%9D%EF%BC%8C%E8%80%8C%E4%B8%94%E5%8F%AF%E4%BB%A5%E5%85%A5%E5%88%91"><span class="nav-text">同样有“反规避”，而且可以入刑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E5%87%BA%E6%9D%A5%E7%9A%84%E5%87%A0%E5%B1%82%EF%BC%9A%E8%A1%8C%E6%94%BF%E6%89%A7%E6%B3%95%E3%80%81%E5%AE%9E%E5%90%8D%E5%88%B6%E5%92%8C%E5%B1%9E%E4%BA%BA%E7%AE%A1%E8%BE%96"><span class="nav-text">多出来的几层：行政执法、实名制和属人管辖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%92%E8%81%94%E7%BD%91%E6%B3%95%E9%99%A2%E5%92%8C%E5%8C%BA%E5%9D%97%E9%93%BE%E5%AD%98%E8%AF%81"><span class="nav-text">互联网法院和区块链存证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93%EF%BC%9A%E4%B8%AD%E7%BE%8E%E5%AF%B9%E6%AF%94"><span class="nav-text">小结：中美对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A2%AB%E4%B8%8B%E6%9E%B6%E4%B9%8B%E5%90%8E%EF%BC%8C%E9%A1%B9%E7%9B%AE%E9%83%BD%E5%8E%BB%E4%BA%86%E5%93%AA%E9%87%8C"><span class="nav-text">被下架之后，项目都去了哪里</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E9%93%BE%E8%B7%AF%E7%9A%84%E6%AF%8F%E4%B8%80%E5%B1%82"><span class="nav-text">部署链路的每一层</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E5%9C%A8%E8%BF%99%E9%87%8C%E6%89%AE%E6%BC%94%E4%BB%80%E4%B9%88%E8%A7%92%E8%89%B2"><span class="nav-text">加密货币在这里扮演什么角色</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AF%AD"><span class="nav-text">结语</span></a></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2025</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Wavky</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        16 posts in total
+                    </span>
+                    
+                        <span>
+                            35.8k words in total
+                        </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/runtime.js"></script>
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+	
+</body>
+
+</html>
